@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>립우 쓰다듬기</title>
+    <style>
+        /* ⭐️ 사파리 폰트 깨짐 완벽 해결: 얇은 것과 굵은 것 모두 같은 폰트로 강제 지정! */
+        @font-face {
+            font-family: 'TDTDTadakTadak';
+            src: url('./TDTDTadakTadak.ttf') format('truetype'); 
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'TDTDTadakTadak';
+            src: url('./TDTDTadakTadak.ttf') format('truetype'); 
+            font-weight: bold;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff9d2; 
+            font-family: 'TDTDTadakTadak', sans-serif;
+            user-select: none;
+            overflow: hidden; 
+        }
+
+        .main-title-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px; 
+            margin-bottom: 20px;
+        }
+
+        .main-title-wrapper {
+            position: relative;
+            font-size: 55px; 
+            font-weight: bold;
+            letter-spacing: -0.04em; 
+            transform: scale(0.92, 1.1); 
+        }
+
+        .main-title {
+            position: relative;
+            color: #ffffff; 
+            z-index: 2; 
+            white-space: nowrap; 
+        }
+
+        .main-title::before {
+            content: attr(data-text); 
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1; 
+            color: #ff90c2; 
+            -webkit-text-stroke: 10px #ffbfdc; 
+        }
+
+        .score-container {
+            display: flex;
+            justify-content: space-around; 
+            margin-top: 10px; 
+            padding: 0 30px;
+        }
+
+        .score-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px; 
+        }
+
+        .score-label {
+            color: #0a0a0a;
+            font-size: 32px;
+            letter-spacing: -0.04em; 
+            transform: scale(0.92, 1.1); 
+        }
+
+        .score-wrapper {
+            position: relative;
+            font-size: 55px; 
+            font-weight: bold;
+            letter-spacing: -0.04em; 
+            transform: scale(0.92, 1.1); 
+        }
+
+        .score-number {
+            position: relative;
+            color: #ffffff;
+            z-index: 2; 
+        }
+
+        .score-number::before {
+            content: attr(data-text); 
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1; 
+            color: #a1b0ff; 
+            -webkit-text-stroke: 10px #a1b0ff; 
+        }
+
+        .game-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px; 
+        }
+
+        .image-wrapper {
+            position: relative; 
+            display: inline-block; 
+        }
+
+        #target-image {
+            width: 400px; 
+            max-width: 95vw; 
+            display: block; 
+            cursor: pointer;
+            transition: transform 0.1s; 
+        }
+
+        #target-image:active {
+            transform: scale(0.98); 
+        }
+
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #spot-lips {
+            width: 45px; 
+            height: 30px;
+            top: 37%;   
+            left: 49.5%;
+            transform: translateX(-50%);
+            border-radius: 20px;
+        }
+
+        #spot-eye {
+            width: 90px; 
+            height: 50px;
+            top: 13%;   
+            left: 49%;
+            transform: translateX(-50%);
+            border-radius: 20px;
+        }
+
+        #spot-cheek {
+            width: 30px; 
+            height: 25px;
+            top: 31%;   
+            left: 49.2%; 
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        .floating-wrapper {
+            position: absolute;
+            font-size: 50px; 
+            font-weight: bold;
+            letter-spacing: -0.04em; 
+            transform: scale(0.92, 1.1); 
+            pointer-events: none; 
+            z-index: 100;
+            animation: floatUp 1s ease-out forwards; 
+        }
+
+        .floating-number {
+            position: relative;
+            color: #ffffff; 
+            z-index: 2;
+        }
+
+        .floating-number::before {
+            content: attr(data-text); 
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: -1; 
+        }
+
+        .floating-good::before {
+            color: #0a0a0a;
+            -webkit-text-stroke: 7px #0a0a0a; 
+        }
+
+        .floating-bad::before {
+            color: #ff0000;
+            -webkit-text-stroke: 7px #ff0000; 
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(0.92, 1.1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.2, 1.4); }
+        }
+
+        .floating-hand {
+            position: absolute;
+            width: 150px; 
+            pointer-events: none; 
+            z-index: 99; 
+            animation: patting 0.6s ease-out forwards; 
+        }
+
+        @keyframes patting {
+            0% { opacity: 0; transform: scale(0.8) rotate(10deg); }
+            20% { opacity: 1; transform: scale(1.1) rotate(-5deg); }
+            50% { opacity: 1; transform: scale(1) rotate(5deg); }
+            100% { opacity: 0; transform: scale(0.9) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-title-container">
+        <div class="main-title-wrapper">
+            <div class="main-title" data-text="♥립우 쓰다듬기♥">♥립우 쓰다듬기♥</div>
+        </div>
+    </div>
+
+    <div class="score-container">
+        <div class="score-box">
+            <div class="score-label">점수</div>
+            <div class="score-wrapper">
+                <div class="score-number" id="current-score" data-text="000">000</div>
+            </div>
+        </div>
+        <div class="score-box">
+            <div class="score-label">최고점수</div>
+            <div class="score-wrapper">
+                <div class="score-number" id="best-score" data-text="000">000</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-area" id="game-area-box">
+        <div class="image-wrapper">
+            <img src="normal.png" id="target-image" alt="터치 캐릭터">
+            
+            <div id="spot-lips" class="hotspot"></div>
+            <div id="spot-eye" class="hotspot"></div> 
+            <div id="spot-cheek" class="hotspot"></div> 
+        </div>
+    </div>
+
+    <script>
+        let currentScore = 0;
+        let bestScore = localStorage.getItem('bestScore') || 0; 
+
+        const currentScoreDisplay = document.getElementById('current-score');
+        const bestScoreDisplay = document.getElementById('best-score');
+        
+        const mainImage = document.getElementById('target-image');
+        const spotLips = document.getElementById('spot-lips');
+        const spotEye = document.getElementById('spot-eye');
+        const spotCheek = document.getElementById('spot-cheek');
+
+        function updateScore(element, score) {
+            const formatted = score.toString().padStart(3, '0');
+            element.textContent = formatted;
+            element.setAttribute('data-text', formatted);
+        }
+
+        updateScore(currentScoreDisplay, currentScore);
+        updateScore(bestScoreDisplay, bestScore);
+
+        let faceResetTimer; 
+
+        let lastClickTime = 0;
+        let lastClickType = ''; 
+
+        function handleTouch(clickType, event) {
+            const currentTime = new Date().getTime();
+            const timeDiff = currentTime - lastClickTime;
+            const isCombo = (timeDiff < 400 && lastClickType === clickType); 
+
+            let points = 0;
+            let newImageSrc = '';
+
+            if (clickType === 'good') {
+                if (isCombo) {
+                    points = 20;               
+                    newImageSrc = 'smile2.png'; 
+                    lastClickTime = 0;         
+                } else {
+                    points = 10;               
+                    newImageSrc = 'smile.png';  
+                    lastClickTime = currentTime; 
+                    lastClickType = 'good';
+                }
+            } 
+            else if (clickType === 'bad') {
+                if (isCombo) {
+                    points = -20;              
+                    newImageSrc = 'angry2.png'; 
+                    lastClickTime = 0;         
+                } else {
+                    points = -10;              
+                    newImageSrc = 'angry.png';  
+                    lastClickTime = currentTime;
+                    lastClickType = 'bad';
+                }
+            }
+
+            currentScore += points;
+            updateScore(currentScoreDisplay, currentScore);
+
+            if (currentScore > bestScore) {
+                bestScore = currentScore;
+                updateScore(bestScoreDisplay, bestScore);
+                localStorage.setItem('bestScore', bestScore); 
+            }
+
+            mainImage.src = newImageSrc;
+            
+            clearTimeout(faceResetTimer);
+            faceResetTimer = setTimeout(() => {
+                mainImage.src = 'normal.png';
+            }, 500); 
+
+            createFloatingText(points, event.pageX, event.pageY, clickType);
+        }
+
+        function createFloatingText(points, x, y, clickType) {
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('floating-wrapper');
+            
+            const numberDiv = document.createElement('div');
+            numberDiv.classList.add('floating-number');
+
+            const textStr = points > 0 ? `+${points}` : `${points}`;
+            numberDiv.textContent = textStr;
+            numberDiv.setAttribute('data-text', textStr); 
+
+            if (clickType === 'good') {
+                numberDiv.classList.add('floating-good'); 
+            } else {
+                numberDiv.classList.add('floating-bad');  
+            }
+
+            wrapper.appendChild(numberDiv);
+
+            wrapper.style.left = `${x - 40}px`;
+            wrapper.style.top = `${y - 40}px`;
+
+            document.body.appendChild(wrapper);
+
+            setTimeout(() => {
+                wrapper.remove();
+            }, 1000);
+        }
+
+        function showHandEmoji(x, y) {
+            const handImg = document.createElement('img');
+            handImg.src = 'palmhand.png';
+            handImg.classList.add('floating-hand');
+            
+            handImg.style.left = `${x - 75}px`; 
+            handImg.style.top = `${y - 75}px`;
+
+            document.body.appendChild(handImg);
+
+            setTimeout(() => {
+                handImg.remove();
+            }, 600);
+        }
+
+        mainImage.addEventListener('click', (e) => {
+            handleTouch('good', e);
+            showHandEmoji(e.pageX, e.pageY); 
+        });
+
+        spotLips.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            handleTouch('bad', e);
+        });
+
+        spotEye.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            handleTouch('bad', e);
+        });
+
+        spotCheek.addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            handleTouch('bad', e);
+        });
+
+    </script>
+</body>
+</html>
